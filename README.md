@@ -86,6 +86,6 @@ It is clear that the 2010s exploded in music, especially in edm, pop, and indie,
 - **Tempo vs. `energy`:** observed difference 0.081, p-value 0.0. No random shuffle produced a gap that large, so tempo's missingness **depends on energy**.
 - **Tempo vs. `danceability`:** observed difference 0.0005, p-value 0.912. Gaps this small are common under random shuffling, so tempo's missingness **does not appear to depend on danceability**.
 
-<iframe src="assets/missingness_energy.html" width="800" height="500" frameborder="0"></iframe>
+<iframe src="HTMLS/missingness_energy.html" width="800" height="500" frameborder="0"></iframe>
 
 It seems that tracks with no tempo suggests higher energy. This dependency tells us that `tempo` is at least not MCAR but MAR with dependency with `energy`. Even though this is true, it is important to keep in mind that some values of `tempo` might still be NMAR without the true tempo values.
