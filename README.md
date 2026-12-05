@@ -51,6 +51,28 @@ Here are the first few rows of the cleaned data:
 
 <iframe src="HTMLS/energy_hist.html" width="800" height="500" frameborder="0"></iframe>
 
+Energy is skewed to the left, suggesting a large portion of tracks with high energy. Most of the tracks falls between about 0.52 and 0.79, the median being 0.67, and very few are truly calm. This makes sense for genres built around drums or electronic sounds.
+
 ### Bivariate Analysis
 
 <iframe src="HTMLS/energy_by_decade.html" width="800" height="500" frameborder="0"></iframe>
+
+Edm stays the most energetic genre in every decade (around 0.75), while funk and rock climb from the 1960s into the 1980s–90s and then stagnate. Indie stays the calmest. So the trend over time is prevalent for some genres but not significant for others.
+
+### Interesting Aggregates
+
+Number of tracks per decade and genre:
+
+|   decade |   indie |   edm |   funk |   pop |   rock |
+|---------:|--------:|------:|-------:|------:|-------:|
+|     1940 |       0 |     0 |      1 |     0 |      0 |
+|     1950 |       0 |     0 |      0 |     0 |      1 |
+|     1960 |     126 |    77 |    197 |     9 |    141 |
+|     1970 |     123 |    89 |    115 |    36 |    107 |
+|     1980 |     107 |    96 |    165 |    72 |    124 |
+|     1990 |      98 |    90 |    156 |   113 |    154 |
+|     2000 |     124 |    83 |    150 |   163 |    163 |
+|     2010 |     330 |   447 |    165 |   441 |    272 |
+|     2020 |      92 |   118 |     51 |   166 |     38 |
+
+It is clear that the 2010s exploded in music, especially in edm, pop, and indie, all other genres are more evenly spread out. It is also noticeable that the 2020s era is significantly smaller than 2010s, but that is solely because the 2020s are not over yet.
