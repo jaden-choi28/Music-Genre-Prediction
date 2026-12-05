@@ -6,7 +6,7 @@
 
 ## Introduction
 
-The dataset that is used within this project has around 114,000 Spotify tracks, meaing 114,000 rows, and multiple columns describing the audio features of each track. These columns consists of the following few: **`track_id`, `popularity`, `release_date`, etc.**
+The dataset that is used within this project has around 114,000 Spotify tracks, meaning 114,000 rows, and multiple columns describing the audio features of each track. These columns consists of the following few: **`track_id`, `popularity`, `release_date`, etc.**
 
 Throughout the project, I focused on five genres that sound clearly different from one another: **indie, edm, funk, pop, and rock**. That gives **5,000 tracks** (1,000 per genre). I chose these genres because of my particualr interest in them as well as their noticeable difference in music.
 
@@ -76,3 +76,16 @@ Number of tracks per decade and genre:
 |     2020 |      92 |   118 |     51 |   166 |     38 |
 
 It is clear that the 2010s exploded in music, especially in edm, pop, and indie, all other genres are more evenly spread out. It is also noticeable that the 2020s era is significantly smaller than 2010s, but that is solely because the 2020s are not over yet.
+
+---
+
+**NMAR Analysis.** The `tempo` column is likely **NMAR**. This is because Spotify's beat detector might fail to detect the actual tempo of songs that have extremely low, high, or irregular tempos. In this case, `tempo`'s missingness is dependant on the actual tempo value itself, which we can not observe. If we would to have the actual tempo data that Spotify's beat detector produces, only then would `tempo` become **MAR**. More specifically, if Spotify would to provide a confidence score for each track, the missingness of `tempo` could be explained.
+
+**Missingness Dependency.** About 18% of tempo values are missing. I ran two permutation tests, using the absolute difference in means between tracks with and without a tempo as the test statistic, and a significance level of 0.05.
+
+- **Tempo vs. `energy`:** observed difference 0.081, p-value 0.0. No random shuffle produced a gap that large, so tempo's missingness **depends on energy**.
+- **Tempo vs. `danceability`:** observed difference 0.0005, p-value 0.912. Gaps this small are common under random shuffling, so tempo's missingness **does not appear to depend on danceability**.
+
+<iframe src="assets/missingness_energy.html" width="800" height="500" frameborder="0"></iframe>
+
+It seems that tracks with no tempo suggests higher energy. This dependency tells us that `tempo` is at least not MCAR but MAR with dependency with `energy`. Even though this is true, it is important to keep in mind that some values of `tempo` might still be NMAR without the true tempo values.
