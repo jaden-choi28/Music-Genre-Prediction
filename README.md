@@ -79,7 +79,9 @@ It is clear that the 2010s exploded in music, especially in edm, pop, and indie,
 
 ---
 
-**NMAR Analysis.** The `tempo` column is likely **NMAR**. This is because Spotify's beat detector might fail to detect the actual tempo of songs that have extremely low, high, or irregular tempos. In this case, `tempo`'s missingness is dependant on the actual tempo value itself, which we can not observe. If we would to have the actual tempo data that Spotify's beat detector produces, only then would `tempo` become **MAR**. More specifically, if Spotify would to provide a confidence score for each track, the missingness of `tempo` could be explained.
+## Assessment of Missingness
+
+**NMAR Analysis.** The `tempo` column is likely **NMAR**. This is because Spotify's beat detector might fail to detect the actual tempo of songs that have extremely low, high, or irregular tempos. In this case, `tempo`'s missingness is dependant on the actual tempo value itself, which we can not observe. If we would to have data, such as the confidence level that Spotify's beat detector produces, only then would `tempo` become **MAR**. More specifically, if Spotify would to provide a confidence score for each track, the missingness of `tempo` could be explained.
 
 **Missingness Dependency.** About 18% of tempo values are missing. I ran two permutation tests, using the absolute difference in means between tracks with and without a tempo as the test statistic, and a significance level of 0.05.
 
@@ -88,4 +90,4 @@ It is clear that the 2010s exploded in music, especially in edm, pop, and indie,
 
 <iframe src="HTMLS/missingness_energy.html" width="800" height="500" frameborder="0"></iframe>
 
-It seems that tracks with no tempo suggests higher energy. This dependency tells us that `tempo` is at least not MCAR but MAR with dependency with `energy`. Even though this is true, it is important to keep in mind that some values of `tempo` might still be NMAR without the true tempo values.
+It seems that tracks with tempo suggests higher energy. This dependency tells us that `tempo` is at least not MCAR but MAR with dependency with `energy`. Even though this is true, it is important to keep in mind that some values of `tempo` might still be NMAR without the true tempo values.
