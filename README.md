@@ -104,3 +104,13 @@ I tested whether tracks released in 2010 or later have higher energy than older 
 The observed difference was **0.0188** (0.657 vs. 0.638). Out of 10,000 permutations, none produced a difference that large, resulting in a **p-value < 0.0001**.
 
 **Conclusion:** I reject the null hypothesis in favor of the alternative because the data suggests that newer tracks in the selected tracks tend to be more energetic than the old ones. This doesn't prove the reason as to *why* (for example, a reflection of production trends or older songs staying on the platform), but that gap to be reliant on chance is very unlikely.
+
+---
+
+### Framing a Prediction Problem
+
+**Prediction Problem:** Can a person be able to accurately predict a genre of a song based of its audio features?
+
+This is a **multiclass classification** problem. The repsonse variable is `track_genre`, because a streaming service like Spotify would most likely like to automate a fill-in algorithm.
+
+**Metric: accuracy.** Since each genre has exactly 1,000 tracks, the classes are balanced and no single genre can inflate the score. A model that always guessed one genre would get only 20%. With balanced classes, accuracy is easy to understand, and other options like F1-score is mainly used when classes are imbalanced.
