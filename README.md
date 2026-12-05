@@ -2,8 +2,6 @@
 
 **By Jaden Choi**
 
----
-
 ## Introduction
 
 The dataset that is used within this project has around 114,000 Spotify tracks, meaning 114,000 rows, and multiple columns describing the audio features of each track. These columns consists of the following few: **`track_id`, `popularity`, `release_date`, etc.**
@@ -91,3 +89,18 @@ It is clear that the 2010s exploded in music, especially in edm, pop, and indie,
 <iframe src="HTMLS/missingness_energy.html" width="800" height="500" frameborder="0"></iframe>
 
 It seems that tracks with tempo suggests higher energy. This dependency tells us that `tempo` is at least not MCAR but MAR with dependency with `energy`. Even though this is true, it is important to keep in mind that some values of `tempo` might still be NMAR without the true tempo values.
+
+---
+
+### Hypothesis Testing
+
+I tested whether tracks released in 2010 or later have higher energy than older tracks.
+
+- **Null Hypothesis:** the energy of tracks from 2010+ come from the same energy distribution.
+- **Alternate Hypothesis:** the energy of tracks from 2010+ is higher on average than the energy of tracks from before 2010.
+- **Test statistic:** Mean energy of 2010+ tracks minus mean energy of pre-2010 tracks, a difference of means.
+- **Significance level:** 0.05
+
+The observed difference was **0.0188** (0.657 vs. 0.638). Out of 10,000 permutations, none produced a difference that large, resulting in a **p-value < 0.0001**.
+
+**Conclusion:** I reject the null hypothesis in favor of the alternative because the data suggests that newer tracks in the selected tracks tend to be more energetic than the old ones. This doesn't prove the reason as to *why* (for example, a reflection of production trends or older songs staying on the platform), but that gap to be reliant on chance is very unlikely.
