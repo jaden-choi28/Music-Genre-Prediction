@@ -143,16 +143,16 @@ I used a `RandomForestClassifier` with the same train/test split as the baseline
 
 **Engineered features:**
 1. **`release_year`**, parsed from `release_date`. Each genre heavily increases in listens in a different era so a track's release year carries important information about its respected genre.
-2. **Tempo imputation plus a "tempo was missing" indicator.** `tempo` is missing for about 18% of tracks. I filled the missing values with the mean and added a True/False column, categorizing which tracks were missing a tempo. From the missingness analysis, a missing tempo is tied to lower energy, which is likely tied to how strong a song's beat is, so the indicator itself has information about genre.
+2. **Tempo imputation plus a "tempo was missing" indicator.** `tempo` is missing for about 18% of tracks. I filled the missing values with the median and added a True/False column, categorizing which tracks were missing a tempo. From the missingness analysis, a missing tempo is tied to lower energy, which is likely tied to how strong a song's beat is, so the indicator itself has information about genre.
 
 **Hyperparameter tuning:** I used `GridSearchCV` with a 5-fold cross-validation over:
 - `max_depth` (5, 10, 20, None) and `min_samples_leaf` (1, 5, 10), which controls how closely each tree memorizes the training data
 - `n_estimators` (100, 300), how many trees are averaged
 
 The best combination that I found was the following:
-- **max_depth = 20, min_samples_leaf = 1, n_estimators = 100**
+- **max_depth = 20, min_samples_leaf = 1, n_estimators = 300**
 
-**Performance:** The final model reaches **59.9% accuracy** on the test set, up from 37.0% for the baseline. This tells us that there is higher confidence that a model can capture non-linear transformations between features.
+**Performance:** The final model reaches **60.8% accuracy** on the test set, up from 37.0% for the baseline. This tells us that there is higher confidence that a model can capture non-linear transformations between features.
 
 ---
 
@@ -168,6 +168,6 @@ Does the final model perform worse for older songs than newer ones?
 - **Test Statistic:** Precision for 2010+ tracks minus precision for pre-2010 tracks
 - **Significance Level:** 0.05
 
-The observed difference was **−0.012**, and the permutation test gave a **p-value of 0.64**.
+The observed difference was **−0.030**, and the permutation test gave a **p-value of 0.269**.
 
 **Conclusion:** I fail to reject the null hypothesis in favor of the alternative hypothesis because there isn't enough evidence that the model's precision is different between the new tracks and old.
