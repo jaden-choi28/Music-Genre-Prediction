@@ -92,7 +92,7 @@ It seems that tracks with tempo suggests higher energy. This dependency tells us
 
 ---
 
-### Hypothesis Testing
+## Hypothesis Testing
 
 I tested whether tracks released in 2010 or later have higher energy than older tracks.
 
@@ -107,10 +107,29 @@ The observed difference was **0.0188** (0.657 vs. 0.638). Out of 10,000 permutat
 
 ---
 
-### Framing a Prediction Problem
+## Framing a Prediction Problem
 
 **Prediction Problem:** Can a person be able to accurately predict a genre of a song based of its audio features?
 
 This is a **multiclass classification** problem. The repsonse variable is `track_genre`, because a streaming service like Spotify would most likely like to automate a fill-in algorithm.
 
 **Metric: accuracy.** Since each genre has exactly 1,000 tracks, the classes are balanced and no single genre can inflate the score. A model that always guessed one genre would get only 20%. With balanced classes, accuracy is easy to understand, and other options like F1-score is mainly used when classes are imbalanced.
+
+**Time of prediction:** I only use features computed from the audio itself (like energy, loudness, and tempo) plus the release date, which is all known at the moment a track is uploaded. I don't use `popularity`, because it builds up from plays *after* release and wouldn't exist for a new song.
+
+---
+
+## Baseline Model
+
+The baseline model that I have implemented is a `DecisionTreeClassifier` with `max_depth=3`, all inside of an `sklearn` `Pipeline`. I used these features:
+
+- `energy` (quantitative)
+- `danceability` (quantitative)
+
+Both are quantitative, meaning that there was no encoding needed (0 ordinal, 0 nominal). To train and testtt, I used a 75/25 split individually on each genre.
+
+**Performance:** The baseline gets **36.96% accuracy** on the test set. That's generally better than the 20% you'd get by guessing, but it's still wrong almost two times out of three, meaning that the model is not the best. Energy and danceability alone can't determine genres that are similarly energetic, like edm, pop, and rock.
+
+---
+
+## Final Model
