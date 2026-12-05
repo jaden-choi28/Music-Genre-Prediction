@@ -49,8 +49,8 @@ Here are the first few rows of the cleaned data:
 
 ### Univariate Analysis
 
-<iframe src="assets/energy_hist.html" width="800" height="500" frameborder="0"></iframe>
+<iframe src="HTMLS/energy_hist.html" width="800" height="500" frameborder="0"></iframe>
 
 ### Bivariate Analysis
 
-<iframe src="assets/energy_by_decade.html" width="800" height="500" frameborder="0"></iframe>
+<iframe src="HTMLS/energy_by_decade.html" width="800" height="500" frameborder="0"></iframe>
